@@ -98,6 +98,14 @@
       }
     },
     {
+      "convert": {
+        "field": "dns.answers.ttl",
+        "type": "long",
+        "ignore_missing": true,
+        "ignore_failure": true
+      }
+    },
+    {
       "rename": {
         "field": "AA",
           "target_field": "dns.flags.authoritative",
@@ -260,6 +268,14 @@
       "rename": {
         "field": "trans_id",
         "target_field": "dns.id",
+        "ignore_failure": true
+      }
+    },
+    {
+      "convert": {
+        "field": "dns.id",
+        "type": "string",
+        "ignore_missing": true,
         "ignore_failure": true
       }
     },
