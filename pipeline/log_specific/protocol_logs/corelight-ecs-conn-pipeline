@@ -1,6 +1,6 @@
 {
   "description": "Corelight ingest pipeline for 'conn' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
-  "version": 2023120101,
+  "version": 2026082601,
   "processors": [
   {
     "set": {
@@ -304,8 +304,8 @@
     },
     {
       "rename": {
-        "field": "resp_inst.orig_id",
-        "target_field": "conn.resp_inst.orig_id",
+        "field": "resp_inst.org_id",
+        "target_field": "conn.resp_inst.org_id",
         "ignore_missing": true
       }
     },
@@ -339,8 +339,8 @@
     },
     {
       "rename": {
-        "field": "resp_inst.orig_id",
-        "target_field": "conn.resp_inst.orig_id",
+        "field": "resp_inst.org_id",
+        "target_field": "conn.resp_inst.org_id",
         "ignore_missing": true
       }
     },
@@ -374,8 +374,8 @@
     },
     {
       "rename": {
-        "field": "resp_inst.orig_id",
-        "target_field": "conn.resp_inst.orig_id",
+        "field": "resp_inst.org_id",
+        "target_field": "conn.resp_inst.org_id",
         "ignore_missing": true
       }
     },
@@ -409,8 +409,8 @@
     },
     {
       "rename": {
-        "field": "orig_inst.orig_id",
-        "target_field": "conn.orig_inst.orig_id",
+        "field": "orig_inst.org_id",
+        "target_field": "conn.orig_inst.org_id",
         "ignore_missing": true
       }
     },
@@ -725,7 +725,7 @@
     {
       "rename" : {
         "field" : "orig_inst.sg_ids",
-        "target_field" : "corelight.cloud.orig_inst_sg_ids",
+        "target_field" : "conn.orig_inst.sg_ids",
         "ignore_missing" : true
       }
     },
@@ -739,7 +739,7 @@
     {
       "rename" : {
         "field" : "orig_inst.subnet_id",
-        "target_field" : "corelight.cloud.orig_inst_subnet_id",
+        "target_field" : "conn.orig_inst.subnet_id",
         "ignore_missing" : true
       }
     },
@@ -781,7 +781,7 @@
     {
       "rename" : {
         "field" : "orig_inst.profile",
-        "target_field" : "corelight.cloud.orig_inst_profile",
+        "target_field" : "conn.orig_inst.profile",
         "ignore_missing" : true
       }
     },
@@ -811,6 +811,48 @@
         "field" : "orig_inst.id",
         "target_field" : "corelight.cloud.orig_inst_id",
         "ignore_missing" : true
+      }
+    },
+    {
+      "dot_expander": {
+        "field": "resp_inst.sg_ids",
+        "ignore_failure": true,
+        "if": "(ctx['resp_inst.sg_ids'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "field": "resp_inst.sg_ids",
+        "target_field": "conn.resp_inst.sg_ids",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "field": "resp_inst.subnet_id",
+        "ignore_failure": true,
+        "if": "(ctx['resp_inst.subnet_id'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "field": "resp_inst.subnet_id",
+        "target_field": "conn.resp_inst.subnet_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "field": "resp_inst.profile",
+        "ignore_failure": true,
+        "if": "(ctx['resp_inst.profile'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "field": "resp_inst.profile",
+        "target_field": "conn.resp_inst.profile",
+        "ignore_missing": true
       }
     },
     {

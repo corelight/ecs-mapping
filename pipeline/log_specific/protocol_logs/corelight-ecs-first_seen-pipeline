@@ -1,0 +1,24 @@
+{
+  "description": "Corelight ingest pipeline for the official first_seen anomaly-detection log.",
+  "version": 2026082701,
+  "processors": [
+    { "set": { "field": "event.kind", "value": "event" } },
+    { "set": { "field": "event.category", "value": [ "network", "intrusion_detection" ], "override": true } },
+    { "set": { "field": "event.type", "value": [ "info", "indicator" ], "override": true } },
+    { "set": { "field": "labels.corelight.event_category", "value": "anomaly_detection" } },
+    { "set": { "field": "temporary_metadata_index_name_type", "value": "VAR_CL_DS_TYPE_PROTOCOL_LOG", "ignore_failure": false } },
+    { "set": { "field": "temporary_metadata_index_name_dataset_prefix", "value": "VAR_CL_DS_PREFIX_PROTOCOL_LOG", "ignore_failure": false } },
+    { "set": { "field": "temporary_metadata_index_name_dataset_suffix", "value": "VAR_CL_DS_SUFFIX_PROTOCOL_LOG_ANOMALY_DETECTION", "ignore_failure": false } },
+    { "set": { "field": "temporary_metadata_index_name_namespace", "value": "VAR_CL_DS_NAMESPACE_PROTOCOL_LOG", "ignore_failure": false } },
+    { "rename": { "field": "use_case", "target_field": "anomaly.use_case", "ignore_missing": true } },
+    { "rename": { "field": "use_case_description", "target_field": "anomaly.use_case_description", "ignore_missing": true } },
+    { "rename": { "field": "entity", "target_field": "anomaly.entity", "ignore_missing": true } },
+    { "rename": { "field": "original_entity", "target_field": "anomaly.original_entity", "ignore_missing": true } },
+    { "rename": { "field": "entity_training_items", "target_field": "anomaly.entity_training_items", "ignore_missing": true } },
+    { "rename": { "field": "item", "target_field": "anomaly.item", "ignore_missing": true } },
+    { "rename": { "field": "first_seen_type", "target_field": "anomaly.first_seen_type", "ignore_missing": true } },
+    { "rename": { "field": "history_days", "target_field": "anomaly.history_days", "ignore_missing": true } },
+    { "rename": { "field": "history", "target_field": "anomaly.history", "ignore_missing": true } },
+    { "append": { "field": "tags", "value": "corelight_first_seen", "allow_duplicates": false } }
+  ]
+}

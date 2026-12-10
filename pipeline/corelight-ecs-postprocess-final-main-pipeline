@@ -1,6 +1,6 @@
 {
   "description": "Corelight ingest pipeline for the final post processing. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
-  "version": 2023120101,
+  "version": 2026082501,
   "processors": [
     {
       "pipeline": {
@@ -22,6 +22,13 @@
         "target_field": "labels.corelight.logstash_input_host_listening_port",
         "ignore_failure": true,
         "if": "ctx.temp_port != null"
+      }
+    },
+    {
+      "lowercase": {
+        "description": "Normalize ECS network.protocol values for direct-ingest parity with Logstash",
+        "field": "network.protocol",
+        "ignore_missing": true
       }
     },
     {

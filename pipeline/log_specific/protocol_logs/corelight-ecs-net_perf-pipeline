@@ -1,6 +1,6 @@
 {
-  "description": "Corelight ingest pipeline for 'network peformance' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
-  "version": 2025061301,
+  "description": "Corelight ingest pipeline for 'net_perf' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "version": 2026121001,
   "processors": [
     {
       "set": {
@@ -24,7 +24,7 @@
     {
       "set": {
         "field": "labels.corelight.event_category",
-        "value": "miscellaneous"
+        "value": "network_observations"
       }
     },
     {
@@ -57,6 +57,20 @@
     },
     {
       "rename": {
+        "field": "uid",
+        "target_field": "log.id.uid",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "temp_host",
+        "target_field": "host.ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
         "field": "domain",
         "target_field": "destination.domain",
         "ignore_missing": true
@@ -64,66 +78,80 @@
     },
     {
       "rename": {
-        "field": "host_str",
-       "target_field": "host.ip",
+        "field": "window",
+        "target_field": "net_perf.window",
         "ignore_missing": true
-      }
-    },
-    {
-      "rename": {
-        "field": "host",
-       "target_field": "host.ip",
-        "ignore_failure": true,
-        "if": "(ctx['host.ip'] == null )"
-      }
-    },
-    {
-     "rename": {
-        "field": "local_entity",
-        "target_field": "net_perf.local_entity",
-         "ignore_missing": true
-      }
-    },
-    {
-      "rename": {
-        "field": "recv_bytes",
-        "target_field": "net_perf.recv_bytes",
-         "ignore_missing": true
-      }
-    },
-    {
-      "rename": {
-        "field": "reply_rate",
-        "target_field": "net_perf.reply_rate",
-         "ignore_missing": true
-      }
-    },
-    {
-      "rename": {
-        "field": "sent_bytes",
-        "target_field": "net_perf.sent_bytes",
-         "ignore_missing": true
-      }
-    },
-    {
-      "rename": {
-        "field": "total",
-        "target_field": "net_perf.total",
-         "ignore_missing": true
       }
     },
     {
       "rename": {
         "field": "trigger",
         "target_field": "net_perf.trigger",
-         "ignore_missing": true
+        "ignore_missing": true
       }
     },
     {
       "rename": {
-        "field": "window",
-        "target_field": "net_perf.window",
-         "ignore_missing": true
+        "field": "local_entity",
+        "target_field": "net_perf.local_entity",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "total",
+        "target_field": "net_perf.total",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "crossings",
+        "target_field": "net_perf.crossings",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "max_val",
+        "target_field": "net_perf.max_val",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "sent_bytes",
+        "target_field": "net_perf.sent_bytes",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "recv_bytes",
+        "target_field": "net_perf.recv_bytes",
+        "ignore_missing": true
+      }
+    },
+    {
+      "script": {
+        "lang": "painless",
+        "source": "ctx.network_bytes = ctx.net_perf.sent_bytes + ctx.net_perf.recv_bytes",
+        "ignore_failure": true,
+        "if": "ctx.net_perf?.sent_bytes != null && ctx.net_perf?.recv_bytes != null"
+      }
+    },
+    {
+      "rename": {
+        "field": "reply_rate",
+        "target_field": "net_perf.reply_rate",
+        "ignore_missing": true
+      }
+    },
+    {
+      "remove": {
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
       }
     }
   ]

@@ -1,0 +1,39 @@
+{
+  "description": "Corelight ingest pipeline for 'yara_error_corelight' scanner-error records.",
+  "version": 2026082601,
+  "processors": [
+    { "set": { "field": "event.kind", "value": "event" } },
+    { "set": { "field": "event.category", "value": "file", "override": true } },
+    { "set": { "field": "event.type", "value": "error", "override": true } },
+    { "set": { "field": "event.outcome", "value": "failure" } },
+    { "set": { "field": "labels.corelight.event_category", "value": "error" } },
+    { "set": { "field": "temporary_metadata_index_name_type", "value": "VAR_CL_DS_TYPE_PROTOCOL_LOG", "ignore_failure": false } },
+    { "set": { "field": "temporary_metadata_index_name_dataset_prefix", "value": "VAR_CL_DS_PREFIX_PROTOCOL_LOG", "ignore_failure": false } },
+    { "set": { "field": "temporary_metadata_index_name_dataset_suffix", "value": "VAR_CL_DS_SUFFIX_PROTOCOL_LOG_YARA_ERROR_CORELIGHT", "ignore_failure": false } },
+    { "set": { "field": "temporary_metadata_index_name_namespace", "value": "VAR_CL_DS_NAMESPACE_PROTOCOL_LOG", "ignore_failure": false } },
+    { "set": { "field": "log.id.fuid", "value": "{{{fuid}}}", "if": "ctx?.fuid != null" } },
+    { "remove": { "field": "fuid", "ignore_missing": true } },
+    { "date": { "field": "last_seen_ts", "target_field": "event.end", "formats": [ "ISO8601", "UNIX" ], "if": "ctx?.last_seen_ts != null" } },
+    { "remove": { "field": "last_seen_ts", "ignore_missing": true } },
+    { "rename": { "field": "file_name", "target_field": "file.name", "ignore_missing": true } },
+    { "rename": { "field": "temp_source", "target_field": "yara.source", "ignore_missing": true } },
+    { "rename": { "field": "mime_type", "target_field": "file.mime_type", "ignore_missing": true } },
+    { "rename": { "field": "md5", "target_field": "file.hash.md5", "ignore_missing": true } },
+    { "rename": { "field": "sha1", "target_field": "file.hash.sha1", "ignore_missing": true } },
+    { "rename": { "field": "sha256", "target_field": "file.hash.sha256", "ignore_missing": true } },
+    { "rename": { "field": "archive_path", "target_field": "yara.archive_path", "ignore_missing": true } },
+    { "rename": { "field": "reason", "target_field": "yara.error.reason", "ignore_missing": true } },
+    { "rename": { "field": "error_code", "target_field": "yara.error.code", "ignore_missing": true } },
+    {
+      "script": {
+        "description": "Normalize common Corelight YARA error message variants into ECS error.message.",
+        "lang": "painless",
+        "source": "def m = null; if (ctx.error instanceof String) { m = ctx.error; ctx.remove('error'); } else if (ctx.error_message != null) { m = ctx.remove('error_message'); } else if (ctx.message != null) { m = ctx.remove('message'); } if (m != null) { if (!(ctx.error instanceof Map)) ctx.error = new HashMap(); ctx.error.message = m; }"
+      }
+    },
+    { "append": { "field": "related.hash", "value": "{{{file.hash.md5}}}", "if": "ctx?.file?.hash?.md5 != null", "allow_duplicates": false } },
+    { "append": { "field": "related.hash", "value": "{{{file.hash.sha1}}}", "if": "ctx?.file?.hash?.sha1 != null", "allow_duplicates": false } },
+    { "append": { "field": "related.hash", "value": "{{{file.hash.sha256}}}", "if": "ctx?.file?.hash?.sha256 != null", "allow_duplicates": false } },
+    { "append": { "field": "tags", "value": "yara_scan_error", "allow_duplicates": false } }
+  ]
+}
