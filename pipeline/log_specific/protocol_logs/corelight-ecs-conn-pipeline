@@ -304,8 +304,8 @@
     },
     {
       "rename": {
-        "field": "resp_inst.orig_id",
-        "target_field": "conn.resp_inst.orig_id",
+        "field": "resp_inst.org_id",
+        "target_field": "conn.resp_inst.org_id",
         "ignore_missing": true
       }
     },
@@ -339,8 +339,8 @@
     },
     {
       "rename": {
-        "field": "resp_inst.orig_id",
-        "target_field": "conn.resp_inst.orig_id",
+        "field": "resp_inst.org_id",
+        "target_field": "conn.resp_inst.org_id",
         "ignore_missing": true
       }
     },
@@ -374,8 +374,8 @@
     },
     {
       "rename": {
-        "field": "resp_inst.orig_id",
-        "target_field": "conn.resp_inst.orig_id",
+        "field": "resp_inst.org_id",
+        "target_field": "conn.resp_inst.org_id",
         "ignore_missing": true
       }
     },
@@ -409,8 +409,8 @@
     },
     {
       "rename": {
-        "field": "orig_inst.orig_id",
-        "target_field": "conn.orig_inst.orig_id",
+        "field": "orig_inst.org_id",
+        "target_field": "conn.orig_inst.org_id",
         "ignore_missing": true
       }
     },
