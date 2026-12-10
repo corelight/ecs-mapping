@@ -1,8 +1,12 @@
 # Corelight ECS Ingest Pipeline
-The repository is compromised of Ingest Pipeline files required to be used with the installer script in the repository  
+The repository is comprised of ingest pipeline files used with the installer
+script in the repository.
 https://github.com/corelight/ecs-templates
 
 The installer in that repository will download the files from this repository therefore using this repository directly is not required nor recommended.
+
+Use the bundled component with the [pack installer](../README.md).
+See [MODIFICATIONS.md](MODIFICATIONS.md) for the local Corelight changes.
 
 # License
 The files and automation script are open-source under a BSD license. See ``COPYING``for details.

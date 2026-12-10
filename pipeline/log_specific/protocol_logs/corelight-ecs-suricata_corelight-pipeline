@@ -1,6 +1,6 @@
 {
   "description": "Corelight ingest pipeline for 'suricata_corelight' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
-  "version": 2023120101,
+  "version": 2026082601,
   "processors": [
     {
       "set": {
@@ -56,23 +56,16 @@
       }
     },
     {
-      "set": {
-        "field": "suricata.alert.action",
-        "value": "{{{alert.action}}}}",
-        "ignore_failure": true,
-        "if": "ctx.alert?.action != null"
-      }
-    },
-    {
       "dot_expander": {
         "field": "alert.action",
         "ignore_failure": true
       }
     },
     {
-      "remove": {
+      "rename": {
         "field": "alert.action",
-        "ignore_failure": true
+        "target_field": "suricata.alert.action",
+        "ignore_missing": true
       }
     },
     {
@@ -82,11 +75,10 @@
       }
     },
     {
-      "set": {
-        "field": "rule.category",
-        "value": "{{{alert.category}}}",
-        "ignore_failure": true,
-        "if": "ctx.alert?.category != null"
+      "rename": {
+        "field": "alert.category",
+        "target_field": "rule.category",
+        "ignore_missing": true
       }
     },
     {
@@ -96,11 +88,10 @@
       }
     },
     {
-      "set": {
-        "field": "rule.gid",
-        "value": "{{{alert.gid}}}",
-        "ignore_failure": true,
-        "if": "ctx.alert?.gid != null"
+      "rename": {
+        "field": "alert.gid",
+        "target_field": "rule.gid",
+        "ignore_missing": true
       }
     },
     {
@@ -112,7 +103,7 @@
     {
       "set": {
         "field": "suricata.alert.metadata_original",
-        "value": "{{{alert.metadata}}}",
+        "copy_from": "alert.metadata",
         "ignore_failure": true,
         "if": "ctx.alert?.metadata != null"
       }
@@ -131,11 +122,10 @@
       }
     },
     {
-      "set": {
-        "field": "rule.version",
-        "value": "{{{alert.rev}}}",
-        "ignore_failure": true,
-        "if": "ctx.alert?.rev != null"
+      "rename": {
+        "field": "alert.rev",
+        "target_field": "rule.version",
+        "ignore_missing": true
       }
     },
     {
@@ -145,11 +135,10 @@
       }
     },
     {
-      "set": {
-        "field": "rule.name",
-        "value": "{{{alert.signature}}}",
-        "ignore_failure": true,
-        "if": "ctx.alert?.signature != null"
+      "rename": {
+        "field": "alert.signature",
+        "target_field": "rule.name",
+        "ignore_missing": true
       }
     },
     {
@@ -159,11 +148,10 @@
       }
     },
     {
-      "set": {
-        "field": "rule.signature_id",
-        "value": "{{{alert.signature_id}}}",
-        "ignore_failure": true,
-        "if": "ctx.alert?.signature_id != null"
+      "rename": {
+        "field": "alert.signature_id",
+        "target_field": "rule.signature_id",
+        "ignore_missing": true
       }
     },
     {
@@ -173,11 +161,57 @@
       }
     },
     {
+      "rename": {
+        "field": "alert.severity",
+        "target_field": "event.severity",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "field": "alert.references",
+        "ignore_failure": true
+      }
+    },
+    {
       "set": {
-        "field": "event.severity",
-        "value": "{{{alert.severity}}}",
+        "field": "rule.reference",
+        "copy_from": "alert.references",
         "ignore_failure": true,
-        "if": "ctx.alert?.severity != null"
+        "if": "ctx.alert?.references != null"
+      }
+    },
+    {
+      "rename": {
+        "field": "alert.references",
+        "target_field": "suricata.alert.references",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "field": "alert.rule",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "field": "alert.rule",
+        "target_field": "suricata.alert.rule",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "field": "alert.xff",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "field": "alert.xff",
+        "target_field": "suricata.alert.xff",
+        "ignore_missing": true
       }
     },
     {
@@ -191,6 +225,46 @@
       "rename": {
         "field": "pcap_cnt",
         "target_field": "suricata.pcap_count",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "icmp_type",
+        "target_field": "network.icmp_type",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "icmp_code",
+        "target_field": "network.icmp_code",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "field": "vlan.id",
+        "ignore_failure": true
+      }
+    },
+    {
+      "dot_expander": {
+        "field": "vlan.id_inner",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "field": "vlan.id",
+        "target_field": "network.vlan.id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "vlan.id_inner",
+        "target_field": "network.inner.vlan.id",
         "ignore_missing": true
       }
     },
@@ -219,6 +293,34 @@
       "rename": {
         "field": "tx_id",
         "target_field": "log.id.tx_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "packet",
+        "target_field": "suricata.packet",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "payload_printable",
+        "target_field": "suricata.payload_printable",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "references",
+        "target_field": "suricata.references",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "xff",
+        "target_field": "suricata.xff",
         "ignore_missing": true
       }
     },

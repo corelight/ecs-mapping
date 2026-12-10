@@ -1,0 +1,7 @@
+{
+  "_path": "first_seen", "ts": "2026-08-27T12:01:00.000Z", "uid": "CFirstSeenOfficial01",
+  "use_case": "rare_http_user_agent", "use_case_description": "Detects a newly observed HTTP user agent",
+  "entity": "10.77.0.10", "original_entity": "workstation-10",
+  "entity_training_items": ["Mozilla/5.0", "curl/8.0"], "item": "RareAgent/1.0",
+  "first_seen_type": "new_item", "history_days": 30, "history": 2592000.0
+}

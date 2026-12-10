@@ -1,6 +1,6 @@
 {
-  "description": "Corelight ingest pipeline for 'anomaly' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
-  "version": 2025061301,
+  "description": "Corelight ingest pipeline for the official exported anomaly log.",
+  "version": 2026082701,
   "processors": [
     {
       "set": {
@@ -11,20 +11,21 @@
     {
       "set": {
         "field": "event.category",
-        "value": "network",
+        "value": [ "network", "intrusion_detection" ],
         "override": true
       }
     },
     {
       "set": {
         "field": "event.type",
-        "value": "info"
+        "value": [ "info", "indicator" ],
+        "override": true
       }
     },
     {
       "set": {
         "field": "labels.corelight.event_category",
-        "value": "miscellaneous"
+        "value": "anomaly_detection"
       }
     },
     {
@@ -44,7 +45,7 @@
     {
       "set": {
         "field": "temporary_metadata_index_name_dataset_suffix",
-        "value": "VAR_CL_DS_SUFFIX_PROTOCOL_LOG_VARIOUS",
+        "value": "VAR_CL_DS_SUFFIX_PROTOCOL_LOG_ANOMALY_DETECTION",
         "ignore_failure": false
       }
     },
@@ -58,14 +59,21 @@
     {
       "rename": {
         "field": "use_case",
-        "target_field": "anomaly.usecase",
+        "target_field": "anomaly.use_case",
         "ignore_missing": true
       }
     },
     {
       "rename": {
-        "field": "usecase_description",
-        "target_field": "anomaly.usecase_description",
+        "field": "use_case_description",
+        "target_field": "anomaly.use_case_description",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "field": "item",
+        "target_field": "anomaly.item",
         "ignore_missing": true
       }
     },
@@ -73,11 +81,11 @@
       "rename": {
         "field": "entity",
         "target_field": "anomaly.entity",
-       "ignore_missing": true
+        "ignore_missing": true
       }
     },
     {
-     "rename": {
+      "rename": {
         "field": "original_entity",
         "target_field": "anomaly.original_entity",
         "ignore_missing": true
@@ -97,24 +105,10 @@
         "ignore_missing": true
       }
     },
-     {
-      "rename": {
-        "field": "item",
-        "target_field": "anomaly.item",
-       "ignore_missing": true
-      }
-    },
     {
-     "rename": {
+      "rename": {
         "field": "item_score",
         "target_field": "anomaly.item_score",
-        "ignore_missing": true
-      }
-    },
-    {
-      "rename": {
-        "field": "item_assoc_entities",
-        "target_field": "anomaly.item_assoc_entities",
         "ignore_missing": true
       }
     },
@@ -126,7 +120,7 @@
       }
     },
     {
-        "rename": {
+      "rename": {
         "field": "ignorable",
         "target_field": "anomaly.ignorable",
         "ignore_missing": true
@@ -134,10 +128,52 @@
     },
     {
       "rename": {
-        "field": "anomaly_type",
-        "target_field": "anomaly.anomaly_type",
-       "ignore_missing": true
+        "field": "history_days",
+        "target_field": "anomaly.history_days",
+        "ignore_missing": true
       }
-    }
+    },
+    { "rename": { "field": "history", "target_field": "anomaly.history", "ignore_missing": true } },
+    { "rename": { "field": "nn1_entities", "target_field": "anomaly.nn1_entities", "ignore_missing": true } },
+    { "rename": { "field": "nn1_entity_similarity", "target_field": "anomaly.nn1_entity_similarity", "ignore_missing": true } },
+    { "rename": { "field": "nn1_train_items", "target_field": "anomaly.nn1_train_items", "ignore_missing": true } },
+    { "rename": { "field": "nn1_pred_items", "target_field": "anomaly.nn1_pred_items", "ignore_missing": true } },
+    { "rename": { "field": "nn2_entities", "target_field": "anomaly.nn2_entities", "ignore_missing": true } },
+    { "rename": { "field": "nn2_entity_similarity", "target_field": "anomaly.nn2_entity_similarity", "ignore_missing": true } },
+    { "rename": { "field": "nn2_train_items", "target_field": "anomaly.nn2_train_items", "ignore_missing": true } },
+    { "rename": { "field": "nn2_pred_items", "target_field": "anomaly.nn2_pred_items", "ignore_missing": true } },
+    { "rename": { "field": "nn3_entities", "target_field": "anomaly.nn3_entities", "ignore_missing": true } },
+    { "rename": { "field": "nn3_entity_similarity", "target_field": "anomaly.nn3_entity_similarity", "ignore_missing": true } },
+    { "rename": { "field": "nn3_train_items", "target_field": "anomaly.nn3_train_items", "ignore_missing": true } },
+    { "rename": { "field": "nn3_pred_items", "target_field": "anomaly.nn3_pred_items", "ignore_missing": true } },
+    { "rename": { "field": "nn4_entities", "target_field": "anomaly.nn4_entities", "ignore_missing": true } },
+    { "rename": { "field": "nn4_entity_similarity", "target_field": "anomaly.nn4_entity_similarity", "ignore_missing": true } },
+    { "rename": { "field": "nn4_train_items", "target_field": "anomaly.nn4_train_items", "ignore_missing": true } },
+    { "rename": { "field": "nn4_pred_items", "target_field": "anomaly.nn4_pred_items", "ignore_missing": true } },
+    { "rename": { "field": "nn5_entities", "target_field": "anomaly.nn5_entities", "ignore_missing": true } },
+    { "rename": { "field": "nn5_entity_similarity", "target_field": "anomaly.nn5_entity_similarity", "ignore_missing": true } },
+    { "rename": { "field": "nn5_train_items", "target_field": "anomaly.nn5_train_items", "ignore_missing": true } },
+    { "rename": { "field": "nn5_pred_items", "target_field": "anomaly.nn5_pred_items", "ignore_missing": true } },
+    { "rename": { "field": "nn6_entities", "target_field": "anomaly.nn6_entities", "ignore_missing": true } },
+    { "rename": { "field": "nn6_entity_similarity", "target_field": "anomaly.nn6_entity_similarity", "ignore_missing": true } },
+    { "rename": { "field": "nn6_train_items", "target_field": "anomaly.nn6_train_items", "ignore_missing": true } },
+    { "rename": { "field": "nn6_pred_items", "target_field": "anomaly.nn6_pred_items", "ignore_missing": true } },
+    { "rename": { "field": "nn7_entities", "target_field": "anomaly.nn7_entities", "ignore_missing": true } },
+    { "rename": { "field": "nn7_entity_similarity", "target_field": "anomaly.nn7_entity_similarity", "ignore_missing": true } },
+    { "rename": { "field": "nn7_train_items", "target_field": "anomaly.nn7_train_items", "ignore_missing": true } },
+    { "rename": { "field": "nn7_pred_items", "target_field": "anomaly.nn7_pred_items", "ignore_missing": true } },
+    { "rename": { "field": "nn8_entities", "target_field": "anomaly.nn8_entities", "ignore_missing": true } },
+    { "rename": { "field": "nn8_entity_similarity", "target_field": "anomaly.nn8_entity_similarity", "ignore_missing": true } },
+    { "rename": { "field": "nn8_train_items", "target_field": "anomaly.nn8_train_items", "ignore_missing": true } },
+    { "rename": { "field": "nn8_pred_items", "target_field": "anomaly.nn8_pred_items", "ignore_missing": true } },
+    { "rename": { "field": "nn9_entities", "target_field": "anomaly.nn9_entities", "ignore_missing": true } },
+    { "rename": { "field": "nn9_entity_similarity", "target_field": "anomaly.nn9_entity_similarity", "ignore_missing": true } },
+    { "rename": { "field": "nn9_train_items", "target_field": "anomaly.nn9_train_items", "ignore_missing": true } },
+    { "rename": { "field": "nn9_pred_items", "target_field": "anomaly.nn9_pred_items", "ignore_missing": true } },
+    { "rename": { "field": "nn10_entities", "target_field": "anomaly.nn10_entities", "ignore_missing": true } },
+    { "rename": { "field": "nn10_entity_similarity", "target_field": "anomaly.nn10_entity_similarity", "ignore_missing": true } },
+    { "rename": { "field": "nn10_train_items", "target_field": "anomaly.nn10_train_items", "ignore_missing": true } },
+    { "rename": { "field": "nn10_pred_items", "target_field": "anomaly.nn10_pred_items", "ignore_missing": true } },
+    { "append": { "field": "tags", "value": "corelight_anomaly", "allow_duplicates": false } }
   ]
-  }
+}

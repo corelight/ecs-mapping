@@ -1,0 +1,20 @@
+{
+  "_path": "asset_classification",
+  "ts": "2026-08-25T14:00:00.000Z",
+  "classification_ts": "2026-08-25T13:59:58.000Z",
+  "ip": "192.0.2.25",
+  "mac": "00:00:5E:00:53:01",
+  "vendor_mac": "Example Networks",
+  "confidence": 92,
+  "device_type": "workstation",
+  "type_name": "managed_windows_endpoint",
+  "type_group": "endpoint",
+  "brand": "Example Systems",
+  "model": "Reference Model",
+  "serial": "SERIAL-REDACTED",
+  "os_name": "Windows",
+  "os_ver": "11",
+  "os_build": "26100",
+  "sources": ["dhcp", "http", "ssl"],
+  "id": "legacy-source-id"
+}
